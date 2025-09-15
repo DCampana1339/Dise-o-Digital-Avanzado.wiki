@@ -1,3 +1,6 @@
+## Introducción
+Verilog es un lenguaje de programación orientado a la descripción de Hardware. Es preferido a nivel de industria por encima de VHDL, a pesar de ser muy similares, la complejidad de Verilog es mucho más simple debido a que es menos restrictivo que VHDL. Para el curso, se empleará la versión de 2001 de Verilog.
+
 ## Operadores en Verliog
 Existen diversos operadores en verilog utilizados para poder realizar diversas operaciones.
 
