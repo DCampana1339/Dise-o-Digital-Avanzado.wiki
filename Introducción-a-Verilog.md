@@ -296,14 +296,14 @@ module mux4a1
       genvar i;
       for (i=0; i<=1; i=i+1)
       begin u_mux2a1
-         mux2a1 #(.WIDTH(N)) // Declaracion del modulo
-            u_mux2a1_1 (.s(s[0]),
-                      .a(w_in[2*i]),
+         mux2a1 #(.WIDTH(N))           // Declaracion del modulo
+            u_mux2a1_1 (.s(s[0]),      // Definir un nombre para el modulo
+                      .a(w_in[2*i]),   // Asignar las señales
                       .b(w_in[2*i+1]),
                       .o(m[i]));
          if (i) begin
-            mux2a1 #(.WIDTH(N)) // Declaracion del modulo
-               u_mux2a1_1 (.s(s[i]),
+            mux2a1 #(.WIDTH(N))
+               u_mux2a1_3 (.s(s[i]),
                          .a(m[i-1]),
                          .b(m[i]),
                          .o(m[o]));
