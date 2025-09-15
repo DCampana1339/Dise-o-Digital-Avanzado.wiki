@@ -162,3 +162,19 @@ module nombre_modulo (
 
 endmodule
 ```
+
+## Testbench
+
+Es un Ambiente de Verificación sencillo que se basa en la inspección visual de la respuesta del DUV ante estímulos.
+
+<img width="1219" height="368" alt="image" src="https://github.com/user-attachments/assets/b26ba56b-d7be-4aaf-b178-97e9a2f54b8c" />
+
+La estructura para programar un testbench se presenta a continuación:
+
+``` verilog
+`timescale 1ns / 1ns // Linea obligatoria y muy importante al inicio del TB
+
+module nombre_modulo_tb(); // El testbench no requiere declarar puertos, dado que es simulación computacional 
+
+
+```
