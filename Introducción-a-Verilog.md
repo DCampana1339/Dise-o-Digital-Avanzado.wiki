@@ -89,7 +89,7 @@ Existen diversos operadores en verilog utilizados para poder realizar diversas o
 | Desplazamiento Izquierda (Aritmético) | <<< |
 | Desplazamiento Derecha (Aritmético) | >>> |
 
-## Estructuras
+## Estructuras de Diseño
 
 ### Operador condicional
 Operador condicional, es el equivalente en Verilog a la sentencia when-else de VHDL.
@@ -141,3 +141,24 @@ case (identificador)
 endcase
 ```
 
+A continuación se presenta la estructura que debería tener un archivo de diseño.
+
+``` verilog
+// Declaracion del módulo y sus entradas
+module nombre_modulo (
+   // Se usa wire para las entradas y reg para las salidas
+   input wire a,
+   input wire b,
+   ...
+   output reg o,
+   output reg f
+);
+
+   // Bloque always
+   always@ (*) // Verilog permite obviar la lista de sensibilidad usando *
+   begin
+      (sentencias);
+   end 
+
+endmodule
+```
