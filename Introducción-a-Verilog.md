@@ -1,6 +1,30 @@
 ## Introducción
 Verilog es un lenguaje de programación orientado a la descripción de Hardware. Es preferido a nivel de industria por encima de VHDL, a pesar de ser muy similares, la complejidad de Verilog es mucho más simple debido a que es menos restrictivo que VHDL. Para el curso, se empleará la versión de 2001 de Verilog.
 
+## Valores de bits
+Los valores en bits se representan de la forma:
+
+X'b10_10
+
+Donde:
+* X: Longitud de bits
+* b: Formato de número
+* El subrayadi se ignora
+* 1010: Número
+
+### Formatos de número
+| Formato | Referencia |
+| b | Binario |
+| d | Decimal |
+| o | Octal |
+| h | Hexadecimal |
+
+### Replicar bits:
+{5{1'b1}} = 5'b11111 // Formato: Replicar 5 veces el numero 1'b1
+
+### Concatenar bits: 
+{3'b0101, 2'b01} = 5'b10101 // Formato: Concatenar los numeros de izquierda a derecha
+
 ## Operadores en Verliog
 Existen diversos operadores en verilog utilizados para poder realizar diversas operaciones.
 
