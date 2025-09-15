@@ -266,5 +266,3 @@ module nombre_modulo (
 endmodule
 ```
 
-
-
