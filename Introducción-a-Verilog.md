@@ -141,6 +141,20 @@ case (identificador)
 endcase
 ```
 
+### Sentencia Generate
+
+Permite que una sección del código que representa un subcircuito se repita N veces y que se pueda hacer un mapeo iterativo de los N bloques.
+
+``` verilog
+generate
+   genvar i;
+   for (i=valor_inicial; i<=valor_final; i=i+1)
+   begin: [bandera]
+      (asignaciones concurrentes);
+   end
+endgenerate
+```
+
 A continuación se presenta la estructura que debería tener un archivo de diseño.
 
 ``` verilog
@@ -250,17 +264,5 @@ module nombre_modulo (
 endmodule
 ```
 
-## Sentencia Generate
 
-Permite que una sección del código que representa un subcircuito se repita N veces y que se pueda hacer un mapeo iterativo de los N bloques.
-
-``` verilog
-generate
-   genvar i;
-   for (i=valor_inicial; i<=valor_final; i=i+1)
-   begin: [bandera]
-      (asignaciones concurrentes);
-   end
-endgenerate
-```
 
