@@ -206,3 +206,20 @@ module nombre_modulo_tb(); // El testbench no requiere declarar puertos, dado qu
    end
 endmodule
 ```
+
+Cabe resaltar, que en vez de el comando `$stop` se puede usar `$finish`. La diferencia radica en que `$stop` no cierra el ModelSIM al final, mientras que `$finish` si lo intenta.
+
+### Parametrizacion de circuitos
+Verilog HDL cuenta con una forma de hacer circuitos parametrizables por medio de una indicación, la misma es parameter acompañada con el símbolo #.
+
+``` verilog
+   module nombre_modulo 
+      #(parameter N = 4) // Se pueden declarar multiples parametres en un mismo paréntesis, separarlos con comas.
+   (
+      input wire [N-1:0] a, // La longitud va desde N-1 hasta 0
+      input wire [N-1:0] b,
+      output reg [N-1:0] s,
+      output reg [N-1:0] f
+
+   );
+```
