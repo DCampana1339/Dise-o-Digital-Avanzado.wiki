@@ -1,7 +1,20 @@
 En esta sección se verán dispositivos lógicos básicos usados en el curso, su programación de forma parametizable y comentada. Se incluye el concepto de este mismo, testbench y simulación. Todo en lenguaje de programación Verilog. Además, se incluye la lógica tras cada componente para repasar y entender mejor cada concepto.
 
 # Multiplexor
+Un multiplexor es un circuito que selecciona señales que serán transmitidas a la salida. El circuito posee 2^n entradas y un selector de n bits (entradas) que permite seleccionar cual de las entradas será transmitida a la salida.
+
+<img width="1626" height="525" alt="image" src="https://github.com/user-attachments/assets/33c7270f-0029-42b1-b182-4cb94e6e13ab" />
+
+Se pueden diseñar multiplexores mayores a 2 variables usando multiplexores de pequeñas variables de la siguiente forma:
+
+<img width="558" height="400" alt="image" src="https://github.com/user-attachments/assets/d676d86d-2813-4871-bd92-7d654785201f" />
+
+
 ## Mux2a1
+
+Es el multiplexor más básico, solo posee dos entradas, una salida y se puede diseñar fácilmente con una sentencia if-else o case. 
+IMPORTANTE: Declarar siempre el default. De lo contrario se generarán latches.
+
 ### Diseño
 ``` verilog
 module mux2a1 (
