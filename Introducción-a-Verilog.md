@@ -36,3 +36,11 @@ Existen diversos operadores en verilog utilizados para poder realizar diversas o
 | Negación Lógica | ! |
 | Y Lógico | & |
 | O Lógico | \|\| |
+
+### Operación Lógica Binaria
+| Operación Lógica Binaria | Operando |
+| --- | --- |
+| Desplazamiento Izquierda (Lógico) | << |
+| Desplazamiento Derecha (Lógico) | >> |
+| Desplazamiento Izquierda (Aritmético) | <<< |
+| Desplazamiento Derecha (Aritmético) | >>> |
