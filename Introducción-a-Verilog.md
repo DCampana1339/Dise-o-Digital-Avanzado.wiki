@@ -228,3 +228,5 @@ Para el testbench en la forma de delcararlo dentro de variables es igual pero el
 ``` verilog
    module nombre_modulo_tb #(parameter N = 1);
 ```
+
+# Interconexiones en un modelo estructural
