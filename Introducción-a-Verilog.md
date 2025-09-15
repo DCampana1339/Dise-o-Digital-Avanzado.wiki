@@ -13,6 +13,7 @@ Donde:
 * 1010: Número
 
 ### Formatos de número
+
 | Formato | Referencia |
 | b | Binario |
 | d | Decimal |
