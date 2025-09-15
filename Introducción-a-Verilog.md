@@ -16,6 +16,6 @@ Existen diversos operadores en verilog utilizados para poder realizar diversas o
 | --- | --- |
 | Negación | ~ |
 | AND | & |
-| OR | "|" |
+| OR | %| |
 | XOR | ^ |
 | XNOR | ~^ |
