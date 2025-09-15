@@ -223,3 +223,8 @@ Verilog HDL cuenta con una forma de hacer circuitos parametrizables por medio de
 
    );
 ```
+Para el testbench en la forma de delcararlo dentro de variables es igual pero el parámetro se declara de la forma:
+
+``` verilog
+   module nombre_modulo_tb #(parameter N = 1);
+```
