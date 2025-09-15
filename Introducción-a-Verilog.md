@@ -100,3 +100,12 @@ Esto no está limitado a un solo juego de expresiones
 
 `(condicion_0) ? (asignacion_0) : ((condicion_1) ? (asignacion_1) : (valor_por_defecto));`
 
+### Bloque always
+Las señales que son asignadas dentro de un bloque always deben ser definidas del tipo reg. Se pueden emplear las construcciones if y case. Todas las señales que actuen en este bloque deben figurar en la lista de sensibilidad.
+
+`
+always (lista de sensibilidad)
+begin
+     (sentencias)
+end
+`
