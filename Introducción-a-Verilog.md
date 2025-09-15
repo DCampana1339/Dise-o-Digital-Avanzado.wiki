@@ -88,3 +88,15 @@ Existen diversos operadores en verilog utilizados para poder realizar diversas o
 | Desplazamiento Derecha (Lógico) | >> |
 | Desplazamiento Izquierda (Aritmético) | <<< |
 | Desplazamiento Derecha (Aritmético) | >>> |
+
+## Estructuras
+
+### Operador condicional
+Operador condicional, es el equivalente en Verilog a la sentencia when-else de VHDL.
+
+`(condicion_0) ? (asignacion_0) : (valor_defecto); // Basicamente es un if(condicion) {} else {}`
+
+Esto no está limitado a un solo juego de expresiones
+
+`(condicion_0) ? (asignacion_0) : ((condicion_1) ? (asignacion_1) : (valor_por_defecto));`
+
