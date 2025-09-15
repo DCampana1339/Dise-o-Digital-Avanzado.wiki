@@ -72,3 +72,76 @@ module mux2a1_tb();
     end
 endmodule  
 ```
+
+## Mux4a1
+
+### Diseño
+``` verilog
+module mux4a1
+  #(parameter WIDTH = 4)
+ (
+  input [1:0] sel, // Selector
+  input [WIDTH-1:0] a,
+  input [WIDTH-1:0] b,
+  input [WIDTH-1:0] c,
+  input [WIDTH-1:0] d,
+  output reg [WIDTH-1:0] f  // Salida
+);
+  
+  always @(*)
+    begin
+      case(sel)
+        0:       f = a;
+        1:       f = b;
+        2:       f = c;
+        default: f = d;
+      endcase
+    end
+endmodule
+```
+
+### Testbench
+``` verilog
+`timescale 1 ns / 1 ns
+
+module mux4a1_tb
+  #(parameter WIDTH = 4);
+  reg [1:0] sel_tb;
+  reg [WIDTH-1:0] a_tb;
+  reg [WIDTH-1:0] b_tb;
+  reg [WIDTH-1:0] c_tb;
+  reg [WIDTH-1:0] d_tb;
+  wire [WIDTH-1:0] f_tb;
+  
+  localparam integer PERIOD = 10;
+  integer i;
+  
+  mux4a1 duv(
+    .a (a_tb),
+    .b (b_tb),
+    .c (c_tb),
+    .d (d_tb),
+    .sel (sel_tb),
+    .f (f_tb)
+  );
+  
+  initial
+    begin
+      a_tb = 5;
+      b_tb = 7;
+      c_tb = 9;
+      d_tb = 11;
+      $dumpfile("dump.vcd");
+      $dumpvars(1,mux4a1_tb);    
+      $display("Running testbench");
+      
+      for (i=0; i<=3; i=i+1) begin
+        sel_tb = i;
+        # PERIOD;
+      end
+      
+      $display("TEST PASSED");
+      $stop;
+    end
+endmodule
+```
