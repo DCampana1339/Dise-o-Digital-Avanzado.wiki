@@ -9,6 +9,7 @@ Se pueden diseñar multiplexores mayores a 2 variables usando multiplexores de p
 
 <img width="558" height="400" alt="image" src="https://github.com/user-attachments/assets/d676d86d-2813-4871-bd92-7d654785201f" />
 
+Esto se puede usar para evitar hacer una programación compleja o pesada con condicionales de múltiples casos, lo que puede ser pesado para el programa.
 
 ## Mux2a1
 
