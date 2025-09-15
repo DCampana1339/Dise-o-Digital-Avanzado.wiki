@@ -229,4 +229,38 @@ Para el testbench en la forma de delcararlo dentro de variables es igual pero el
    module nombre_modulo_tb #(parameter N = 1);
 ```
 
-# Interconexiones en un modelo estructural
+## Interconexiones en un modelo estructural
+
+Dentro de un módulo, se puede realizar interconexiones de componentes internamente empleando señales como `wire`
+
+``` verilog
+module nombre_modulo (
+   // Se usa wire para las entradas y reg para las salidas
+   input wire a,
+   input wire b,
+   ...
+   output reg o,
+   output reg f
+);
+
+   wire senal_internaA;
+   wire senal_internaB;
+   
+   ...
+endmodule
+```
+
+## Sentencia Generate
+
+Permite que una sección del código que representa un subcircuito se repita N veces y que se pueda hacer un mapeo iterativo de los N bloques.
+
+``` verilog
+generate
+   genvar i;
+   for (i=valor_inicial; i<=valor_final; i=i+1)
+   begin: [bandera]
+      (asignaciones concurrentes);
+   end
+endgenerate
+```
+
