@@ -109,3 +109,35 @@ begin
    (sentencias)
 end
 ```
+
+### Sentencia if-else
+
+``` verilog
+if (condicion_0) begin
+   asignaciones_0;
+end else if (condicion_1) begin
+   asignaciones_1;
+end
+...
+end else begin
+   asignacion_por_defecto_n;
+end
+```
+
+### Sentencia case
+
+``` verilog
+case (identificador)
+   valor0: begin
+              asignaciones_0;
+           end
+   valor1: begin
+              asignaciones_1;
+           end
+   ...
+   default: begin
+              asignaciones_por_defecto;
+            end
+endcase
+```
+
