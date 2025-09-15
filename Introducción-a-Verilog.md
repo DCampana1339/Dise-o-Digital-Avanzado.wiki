@@ -35,7 +35,4 @@ Existen diversos operadores en verilog utilizados para poder realizar diversas o
 | --- | --- |
 | Negación Lógica | ! |
 | Y Lógico | & |
-| O Lógico | \|| |
-| Diferente | != |
-| Mayor | > |
-| Mayor Igual | >= |
+| O Lógico | \|\| |
