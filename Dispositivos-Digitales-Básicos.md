@@ -145,3 +145,164 @@ module mux4a1_tb
     end
 endmodule
 ```
+
+## Mux16a1
+
+Elaborado a partir de 5 MUX4a1. Se ve el codigo a continuación.
+
+### Diseño
+
+``` verilog
+
+module mux4a1
+  #(parameter N = 5)
+ (
+   input wire [1:0] sel, // Selector
+   input wire [N-1:0] a,
+   input wire [N-1:0] b,
+   input wire [N-1:0] c,
+   input wire [N-1:0] d,
+   output reg [N-1:0] f  // Salida
+);
+  
+  always @(*)
+    begin
+      case(sel)
+        0:       f = a;
+        1:       f = b;
+        2:       f = c;
+        default: f = d;
+      endcase
+    end
+endmodule
+
+module mux16a1
+  #(parameter N = 5)
+(
+   input [3:0] sel, // Selector
+   // Entradas
+  input [N-1:0] a, b, c, d,
+  input [N-1:0] e, f, g, h,
+  input [N-1:0] i, j, k ,l,
+  input [N-1:0] m, n, o, p,
+  output reg [N-1:0] f_out  // Salida
+);
+  
+  // Variables intermedias
+  // Representan las salidas de los mux0, 1, 2, 3
+  wire [N-1:0] out_0, out_1, out_2, out_3;
+  
+  mux4a1 #(.WIDTH(N)) mux0 (
+    // Selector
+    .sel (sel[1:0]),
+    // Entadas
+    .a (a), .b (b), .c (c), .d (d),
+    // Salidas
+    .f (out_0)
+  );
+  
+  mux4a1 #(.WIDTH(N)) mux1 (
+    // Selector
+    .sel (sel[1:0]),
+    // Entadas
+    .a (e), .b (f), .c (g), .d (h),
+    // Salidas
+    .f (out_1)
+  );
+  
+  mux4a1 #(.WIDTH(N)) mux2 (
+    // Selector
+    .sel (sel[1:0]),
+    // Entadas
+    .a (i), .b (j), .c (k), .d (l),
+    // Salidas
+    .f (out_2)
+  );
+  
+  mux4a1 #(.WIDTH(N)) mux3 (
+    // Selector
+    .sel (sel[1:0]),
+    // Entadas
+    .a (m), .b (n), .c (o), .d (p),
+    // Salidas
+    .f (out_3)
+  );
+  
+  mux4a1 #(.WIDTH(N)) muxO (
+    // Selector
+    .sel (sel[3:2]),
+    // Entadas
+    .a (out_0), .b (out_1), .c (out_2), .d (out_3),
+    // Salidas
+    .f (f_out)
+  );
+  
+endmodule
+```
+
+### Testbench
+``` verilog
+`timescale 1ns / 1ns
+
+module mux16a1_tb
+  #(parameter N=5);
+  
+  localparam PERIOD = 10;
+  integer i, j;
+  
+  // Selector
+  reg [3:0] sel_tb;
+  // Entradas
+  reg [N-1:0] a_tb, b_tb, c_tb, d_tb;
+  reg [N-1:0] e_tb, f_tb, g_tb, h_tb;
+  reg [N-1:0] i_tb, j_tb, k_tb, l_tb;
+  reg [N-1:0] m_tb, n_tb, o_tb, p_tb;
+  // Salida
+  wire [N-1:0] f_out_tb;
+  
+  mux16a1 #(.WIDTH(N)) duv (
+    .sel (sel_tb),
+    .a (a_tb), .b (b_tb), .c (c_tb), .d (d_tb),
+    .e (e_tb), .f (f_tb), .g (g_tb), .h (h_tb),
+    .i (i_tb), .j (j_tb), .k (k_tb), .l (l_tb),
+    .m (m_tb), .n (n_tb), .o (o_tb), .p (p_tb),
+    .f_out (f_out_tb)
+  );
+  
+ // Iniciar simulacion
+initial begin
+  $dumpfile("dump.vcd");
+  $dumpvars(0, mux16a1_tb, sel_tb, a_tb, b_tb, c_tb, d_tb, e_tb, f_tb, g_tb, h_tb, 
+           i_tb, j_tb, k_tb, l_tb, m_tb, n_tb, o_tb, p_tb, f_out_tb);
+  $display("Running testbench");
+
+  for (i = 0; i <= 5; i = i + 1) begin
+    a_tb = $random();
+    b_tb = $random();
+    c_tb = $random();
+    d_tb = $random();
+    e_tb = $random();
+    f_tb = $random();
+    g_tb = $random();
+    h_tb = $random();
+    i_tb = $random();
+    j_tb = $random();
+    k_tb = $random();
+    l_tb = $random();
+    m_tb = $random();
+    n_tb = $random();
+    o_tb = $random();
+    p_tb = $random();
+
+    // Mostrar valores
+    $display("i = %d, sel = %b, a = %b, f_out = %b", i_tb, sel_tb, a_tb, f_out_tb);
+
+    for (j = 0; j <= 15; j = j + 1) begin
+      sel_tb = j;
+      #PERIOD;
+    end
+  end
+  $stop;
+ end
+endmodule
+```
