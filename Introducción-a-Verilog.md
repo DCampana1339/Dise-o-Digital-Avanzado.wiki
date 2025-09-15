@@ -176,5 +176,33 @@ La estructura para programar un testbench se presenta a continuación:
 
 module nombre_modulo_tb(); // El testbench no requiere declarar puertos, dado que es simulación computacional 
 
+   localparam integer PERIOD = 10; // Esto equivale a un periodo de 10 ns, para tener un tiempo de paso entre los estímulos
 
+   reg a_tb;  // Señales a ser conectadas al circuito a verificar (DUV: Design Under Verification)
+   reg b_tb;  // En este caso es al reves que en el design
+   ...
+   wire s_tb; // Se usa reg para las entradas y
+   wire f_tb; // wire para las salidas
+
+   nombre_modulo duv( // Forma de mapear  el circuito a las señales generadas por el testbench
+      .a (a_tb),      // También se conecta las salidas del circuito (S_TB y C_TB) para validar su comportamiento.
+      .b (b_tb),
+      ...
+      .s (s_tb),
+      .f (f_tb)
+   );
+
+   initial
+   begin
+
+      $dumpfile("dump.vcd");                                                   // Crear archivo dump para visualizar señales
+      $dumpvars(0, mux16a1_tb, nombre_modulo_tb, a_tb, b_tb, ..., s_tb, f_tb); // Asignar las señales al archivo
+      $display("Running testbench");                                           // Imprimir en terminal
+
+      (indicaciones_para_simulacion)
+
+      $display("TEST PASSED");  // Imprimir en terminal
+      $stop;                    // Parar simulación
+   end
+endmodule
 ```
