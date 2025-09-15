@@ -19,3 +19,23 @@ Existen diversos operadores en verilog utilizados para poder realizar diversas o
 | OR | \| |
 | XOR | ^ |
 | XNOR | ~^ |
+
+### Operación de Relacion
+| Operación de Relacion | Operando |
+| --- | --- |
+| Menor | < |
+| Menor igual | <= |
+| Igual | ==| |
+| Diferente | != |
+| Mayor | > |
+| Mayor Igual | >= |
+
+### Operación Lógicos (1 bit)
+| Operación Lógicos (1 bit) | Operando |
+| --- | --- |
+| Negación Lógica | ! |
+| Y Lógico | & |
+| O Lógico | \|| |
+| Diferente | != |
+| Mayor | > |
+| Mayor Igual | >= |
