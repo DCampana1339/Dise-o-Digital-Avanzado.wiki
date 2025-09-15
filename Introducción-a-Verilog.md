@@ -103,7 +103,9 @@ Esto no está limitado a un solo juego de expresiones
 ### Bloque always
 Las señales que son asignadas dentro de un bloque always deben ser definidas del tipo reg. Se pueden emplear las construcciones if y case. Todas las señales que actuen en este bloque deben figurar en la lista de sensibilidad.
 
-`always (lista de sensibilidad)`
-`begin`
-> `(sentencias)`
-`end`
+``` verilog
+always@ (lista de sensibilidad)
+begin
+   (sentencias)
+end
+```
