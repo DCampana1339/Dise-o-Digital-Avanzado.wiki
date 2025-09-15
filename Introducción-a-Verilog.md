@@ -25,6 +25,23 @@ Donde:
 ### Concatenar bits: 
 {3'b0101, 2'b01} = 5'b10101 // Formato: Concatenar los numeros de izquierda a derecha
 
+## Funciones predefinidas
+Verilog posee las siguientes compuertas lógicas predefinidas, donde el primer puerto
+definido es la salida.
+
+| N-Input | Funcion |
+| --- | --- |
+| and | and(y, a, b, c, ...) |
+| nand | nand(y, a, b, c, ...) |
+| or | or(y, a, b, c, ...) |
+| nor | nor(y, a, b, c, ...) |
+| xor | xor(y, a, b, c, ...) |
+| xnor | xnor(y, a, b, c, ...) |
+
+| 1-Input | Funcion |
+| --- | --- |
+| not | and(y, a) |
+
 ## Operadores en Verliog
 Existen diversos operadores en verilog utilizados para poder realizar diversas operaciones.
 
