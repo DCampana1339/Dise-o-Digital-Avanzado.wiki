@@ -155,6 +155,8 @@ generate
 endgenerate
 ```
 
+## Diseño de módulos
+
 A continuación se presenta la estructura que debería tener un archivo de diseño.
 
 ``` verilog
