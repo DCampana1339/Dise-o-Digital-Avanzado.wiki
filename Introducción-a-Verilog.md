@@ -265,4 +265,50 @@ module nombre_modulo (
    ...
 endmodule
 ```
+## Declaración de módulos internos
 
+A continuación se presenta la estructura para acceder a un módulo desde otro en Verilog. Se demuestra el ejemplo codificando un MUX4a1 en base a 3 MUX2a1
+
+``` verilog
+// Asumir que el modulo2a1 está declarado
+
+// Inicializar mux4a1
+module mux4a1 
+   #(parameter N = 4)
+   (
+      input wire [1:0] sel,
+      input wire [N-1:0] a,
+      input wire [N-1:0] b,
+      input wire [N-1:0] c,
+      input wire [N-1:0] d,
+      output reg [N-1:0] f
+   );
+
+   wire [N-1:0] m [1:0];
+   wire [N-1:0] w_in [3:0];
+
+   assign w_in[0] = a;
+   assign w_in[1] = b;
+   assign w_in[2] = c;
+   assign w_in[3] = d;
+
+   generate
+      genvar i;
+      for (i=0; i<=1; i=i+1)
+      begin u_mux2a1
+         mux2a1 #(.WIDTH(N)) // Declaracion del modulo
+            u_mux2a1_1 (.s(s[0]),
+                      .a(w_in[2*i]),
+                      .b(w_in[2*i+1]),
+                      .o(m[i]));
+         if (i) begin
+            mux2a1 #(.WIDTH(N)) // Declaracion del modulo
+               u_mux2a1_1 (.s(s[i]),
+                         .a(m[i-1]),
+                         .b(m[i]),
+                         .o(m[o]));
+         end
+      end
+   endgenerate
+endmodule
+```
