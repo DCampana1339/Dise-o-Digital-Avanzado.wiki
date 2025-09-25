@@ -5,6 +5,6 @@ Una FSM genérica posee la siguiente estructura:
 
 ### Construcción en Verilog
 
-Función del estado siguiente: Por medio de una construcción _always_ combinacional.
+Función del estado siguiente: Por medio de una construcción _always_ combinacional.\n
 Estado presente: Por medio de una construcción _always_ secuencial (Registros).
 Función del salida: Por medio de una construcción _always_ combinacional.
