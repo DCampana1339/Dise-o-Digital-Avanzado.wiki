@@ -15,3 +15,5 @@ Función del salida: Por medio de una construcción _always_ combinacional.
 **Mealy**: La salida depende de la entrada y el estado actual. z = f(x, y).
 
 **Moore**: La salida depende solamente del estado actual : z = f(y).
+
+Las FSM Mealy presentan un problema de glitches debido a una variación en las entradas se traduce en una variación en las salidas. Se puede resolver registrando las salidas. A pesar de ello, presenta cierta ventaja sobre las FSM tipo Moore al requerir menos estados.
