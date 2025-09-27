@@ -24,3 +24,29 @@ Para describir una ASM se debe considerar lo siguiente:
 `<=` representa asignación inmediata.
 
 `←` representa que lo que esta a la izquierda es un registro y lo de la derecha es la(s)señal(es) fuente del registro.
+
+Para divir mejor los estados, se puede realizar una conversión entre los bloques de control de _while_ a _if_:
+
+Bloque while:
+``` verilog
+while (cond) do
+   ...
+   acciones while;
+   ...
+end while
+```
+
+Bloque if:
+``` verilog
+BW:
+if !(cond) then
+   goto OA;
+else
+   ...
+   acciones while;
+   ...
+   goto BW;
+end if
+
+OA:
+```
