@@ -1,0 +1,15 @@
+Un diagrama ASM (Algorithmic State Machine) proporciona una representación de diagrama de las funciones de transición de estado y de salida de máquinas de estado. Esto simplifica el diseño de una máquina de estados para implementar un algorítmo.
+
+### Construcción
+Un diagrama ASM se compone de tres elementos:
+> Caja de Estado
+> Caja de Decisión
+> Caja de Salida Condicional
+
+<img width="745" height="335" alt="image" src="https://github.com/user-attachments/assets/a4ced7d9-2319-4363-8c2a-986ddd0a458d" />
+
+Un Bloque ASM es una unión de elementos de Diagrama ASM que permite un método alternativo para representar una FSM.
+<img width="440" height="557" alt="image" src="https://github.com/user-attachments/assets/f7af1931-f52a-45a0-91bd-71570b51a7e3" />
+
+Es posible realizar conversiones entre una FSM a ASM
+<img width="502" height="549" alt="image" src="https://github.com/user-attachments/assets/414a54b4-2125-4deb-87d9-aec6e61df864" />
