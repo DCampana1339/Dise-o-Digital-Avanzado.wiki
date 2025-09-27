@@ -18,3 +18,9 @@ Un Bloque ASM es una unión de elementos de Diagrama ASM que permite un método 
 Es posible realizar conversiones entre una FSM a ASM
 
 <img width="502" height="549" alt="image" src="https://github.com/user-attachments/assets/414a54b4-2125-4deb-87d9-aec6e61df864" />
+
+Para describir una ASM se debe considerar lo siguiente:
+
+`<=` representa asignación inmediata.
+
+`←` representa que lo que esta a la izquierda es un registro y lo de la derecha es la(s)señal(es) fuente del registro.
