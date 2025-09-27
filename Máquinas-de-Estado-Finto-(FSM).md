@@ -13,4 +13,5 @@ Función del salida: Por medio de una construcción _always_ combinacional.
 
 ### Tipos de FSM
 **Mealy**: La salida depende de la entrada y el estado actual. z = f(x, y).
-**Moore**: La salida depende solamente del estado actual : z = f(y)
+
+**Moore**: La salida depende solamente del estado actual : z = f(y).
