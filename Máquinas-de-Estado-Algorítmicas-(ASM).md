@@ -2,8 +2,11 @@ Un diagrama ASM (Algorithmic State Machine) proporciona una representación de d
 
 ### Construcción
 Un diagrama ASM se compone de tres elementos:
+
 > Caja de Estado
+
 > Caja de Decisión
+
 > Caja de Salida Condicional
 
 <img width="745" height="335" alt="image" src="https://github.com/user-attachments/assets/a4ced7d9-2319-4363-8c2a-986ddd0a458d" />
