@@ -41,3 +41,29 @@ endmodule
 ```
 
 Cabe resaltar, que en vez de el comando `$stop` se puede usar `$finish`. La diferencia radica en que `$stop` no cierra el ModelSIM al final, mientras que `$finish` si lo intenta.
+
+## Verificacion de Circuitos
+
+Para poder verificar el correcto funcionamiento de los circuitos formados, se hará uso de módulos que permitan realizar este proceso. Estos módulos pueden ser declarados en archivos aparte y ser declarados en el Testbench.
+
+### Task
+Una tarea es un módulo que puede tener muchos argumentos, pero no retorna ningún valor. Sin ebmargo, puede tener múltiples argumentos de salida. Se presenta su estructura:
+
+``` verilog
+task TASK_NAME(inputs, outputs);
+   begin
+      // actions
+   end
+endtask
+```
+
+### Function 
+Una función es un módulo que puede tener muchos argumentos de entrada, pero un único valor de salida. Retorna un valor. Se presenta su estructura:
+
+``` verilog
+function (type function output) FUNCTION_NAME(inputs);
+   begin
+      // actions
+   end
+endfunction
+```
