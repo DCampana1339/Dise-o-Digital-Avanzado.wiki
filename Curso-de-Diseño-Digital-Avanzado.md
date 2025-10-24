@@ -1,1 +1,0 @@
-Bienvenidos al curso de Diseño Digital Avanzado. Este repositorio funciona como una guía básica y útil para poder entender y llevar el curso. Resumiendo los PPTs y ejercicios del curso.
