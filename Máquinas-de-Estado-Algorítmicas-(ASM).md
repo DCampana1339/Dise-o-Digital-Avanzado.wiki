@@ -50,3 +50,12 @@ end if
 
 OA:
 ```
+En un Diagrama ASM no se cuenta con construcciones de bucles, por lo que se debe realizar la conversion descrita previamente para así poder determinar un camino que se asemeje a esta estructura.
+
+Las variables internas y las salidas deben ser registradas para mantener sus respectivos valores.
+
+### ASM Tipo Mealy
+
+### ASM Tipo Moore
+
+### ASM Tipo Mealy-Moore
