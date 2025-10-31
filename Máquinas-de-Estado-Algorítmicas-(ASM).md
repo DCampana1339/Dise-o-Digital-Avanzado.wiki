@@ -58,4 +58,6 @@ Las variables internas y las salidas deben ser registradas para mantener sus res
 
 ### ASM Tipo Moore
 
+En una ASM de tipo Moore, cada estado posee sí o sí una caja de estado. Puede poseer una caja de decisión, pero las salidas de este condicional deben incluirse en un nuevo estado. Es obligatorio la presencia de una caja de estado para que se pueda determinar un estado como tal.
+
 ### ASM Tipo Mealy-Moore
