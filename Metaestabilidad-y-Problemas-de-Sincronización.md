@@ -11,5 +11,12 @@ El tiempo medio entre fallas se calcula de la siguiente forma:
 $$
 MTBF = e^{-C2*tMET} * C1 * Fc * Fd
 $$
-
+Donde:
+> **tMET** = Tiempo en el que el circuito sale de la metaestabilidad
+> **Fc** = Frecuencia de reloj
+> **Fd** = Frecuencia de reloj del dato
+> **C1** = Constante que representa la metaestabilidad respecto de la ventana de tiempo
+de setup
+> **C2** = Constante que representa la velocidad con la que la condición de
+metaestabilidad es resuelta
 
