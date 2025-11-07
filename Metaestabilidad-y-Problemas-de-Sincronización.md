@@ -8,4 +8,6 @@ Como una solución ante ello, se emplea un método de sincronización llamado do
 
 El tiempo medio entre fallas se calcula de la siguiente forma:
 
+$MTBF = e^{-C2*tMET}*C1*Fc*Fd$
+
 
