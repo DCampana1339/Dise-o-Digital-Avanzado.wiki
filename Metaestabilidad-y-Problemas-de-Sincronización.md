@@ -73,7 +73,7 @@ EMPTY = 1: Si los 3 bits menos significativos de RP y WP son iguales y el MSB de
 <img width="389" height="313" alt="image" src="https://github.com/user-attachments/assets/45a1c1b6-12ed-4aea-9fd4-2140cc0abbdd" />
 
 ## Memoria interna
-´´´ verilog
+``` verilog
 module mem
    #(parameter FIFO_WIDTH = 8,
      parameter ADDR_WIDTH = 3)
@@ -96,3 +96,5 @@ module mem
       if (r_ena)
          w_data <= MEMORY [r_addr];
    end
+endmodule
+```
