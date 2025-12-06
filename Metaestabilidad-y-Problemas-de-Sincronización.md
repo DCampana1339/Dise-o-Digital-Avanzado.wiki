@@ -46,6 +46,7 @@ Si la FIFO no está vacía, por lo menos se tendrá una posición escrita para l
 La señal EMPTY indica si la FIFO está vacía o no.
 
 Escritura de la FIFO:
+
 <img width="714" height="197" alt="image" src="https://github.com/user-attachments/assets/b6a6d848-7168-4e5c-9b20-092806de2787" />
 
 Si la FIFO está llena:
@@ -53,6 +54,7 @@ Si la FIFO está llena:
 * FULL FLAG en 1
 
 Lectura de la FIFO:
+
 <img width="561" height="166" alt="image" src="https://github.com/user-attachments/assets/966611a5-1d7a-4542-b448-80b49e0c1e8f" />
 
 Si la FIFO está vacía:
