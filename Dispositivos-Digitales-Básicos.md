@@ -307,7 +307,7 @@ initial begin
 endmodule
 ```
 
-# Fulladder
+# Adder y Fulladder
 
 Un Fulladder o Sumador Completo, es un circuito encargado de realizar una suma entre dos entradas de un bit A y B, y un acarreo de alguna suma anterior (Usualmente si es el primero se inicia en 0). Y da como resultado la suma entre A y B más el acarreo resultante, que puede ser uno o cero.
 
@@ -343,5 +343,24 @@ Un Fulladder o Sumador Completo, es un circuito encargado de realizar una suma e
 Si se desease hacer sumas de un número de más de un bit, lo ideal es que se usen múltiples fulladders según la cantidad de bits solicitada.
 
 <img width="716" height="198" alt="image" src="https://github.com/user-attachments/assets/3520603e-f4d0-4f8d-b386-112d37b1e479" />
+
+## Fulladder básico
+
+Es el concepto básico del fulladder, se usan las entradas a, b, c_in, y las salidas c_out y s. 
+``` verilog
+module fulladder (
+	input a,
+	input b,
+	input c_in,
+	output sum,
+	output c_out
+);
+
+	assign sum = (a ^ b) ^ c_in; // (a xor b) xor c_in
+	assign c_out = (a & b) | (a & c_in) | (b & c_in); // (a and b) or (a and c_in) or (b and c_in)
+
+endmodule
+```
+
 
 
