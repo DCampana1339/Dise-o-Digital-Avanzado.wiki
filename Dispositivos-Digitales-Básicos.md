@@ -306,3 +306,35 @@ initial begin
  end
 endmodule
 ```
+
+# Fulladder
+
+Un Fulladder o Sumador Completo, es un circuito encargado de realizar una suma entre dos entradas de un bit A y B, y un acarreo de alguna suma anterior (Usualmente si es el primero se inicia en 0). Y da como resultado la suma entre A y B más el acarreo resultante, que puede ser uno o cero.
+
+<img width="500" height="177" alt="image" src="https://github.com/user-attachments/assets/52388c11-4d23-4646-82ea-8e1034479772" />
+
+\begin{array}{|c|c|c|c|c|}
+\hline
+\multicolumn{3}{|c|}{\textbf{entradas}} & \textbf{Acarreo} & \textbf{Suma} \\
+\hline
+\textbf{Cin} & \textbf{A} & \textbf{B} & \textbf{Cout} & \textbf{S} \\
+\hline
+0 & 0 & 0 & 0 & 0 \\
+\hline
+0 & 0 & 1 & 0 & 1 \\
+\hline
+0 & 1 & 0 & 0 & 1 \\
+\hline
+0 & 1 & 1 & 1 & 0 \\
+\hline
+1 & 0 & 0 & 0 & 1 \\
+\hline
+1 & 0 & 1 & 1 & 0 \\
+\hline
+1 & 1 & 0 & 1 & 0 \\
+\hline
+1 & 1 & 1 & 1 & 1 \\
+\hline
+\end{array}
+
+Si se desease hacer sumas de un número de más de un bit, lo ideal es que se usen múltiples fulladders según la cantidad de bits solicitada.
