@@ -347,6 +347,8 @@ Si se desease hacer sumas de un número de más de un bit, lo ideal es que se us
 ## Fulladder básico
 
 Es el concepto básico del fulladder, se usan las entradas a, b, c_in, y las salidas c_out y s. 
+
+### Diseño
 ``` verilog
 module fulladder (
 	input a,
@@ -361,6 +363,40 @@ module fulladder (
 
 endmodule
 ```
+### Testbench
+``` verilog
+`timescale 1 ns / 1 ns
 
-
+module fulladder_tb();
+	localparam integer PERIOD = 10;
+	
+	reg a_tb;
+	reg b_tb;
+	reg c_in_tb;
+	wire sum_tb;
+	wire c_out_tb;
+	
+	integer i;
+	
+	fulladder duv(
+		.a(a_tb),
+		.b(b_tb),
+		.c_in(c_in_tb),
+		.sum(sum_tb),
+		.c_out(c_out_tb)
+	);
+	
+	initial
+	begin
+		$display("Initiating Test Bench...");
+		for (i=0; i<=7; i=i+1) begin
+			{c_in_tb, a_tb, b_tb} = i;
+			# PERIOD;
+		end
+		$display("Test finish");
+		$stop;
+	end
+	
+endmodule
+```
 
