@@ -313,7 +313,7 @@ Un Fulladder o Sumador Completo, es un circuito encargado de realizar una suma e
 
 <img width="500" height="177" alt="image" src="https://github.com/user-attachments/assets/52388c11-4d23-4646-82ea-8e1034479772" />
 
-\begin{array}{|c|c|c|c|c|}
+\begin{array2} {|c|c|c|c|c|}
 \hline
 \multicolumn{3}{|c|}{\textbf{entradas}} & \textbf{Acarreo} & \textbf{Suma} \\
 \hline
@@ -335,6 +335,6 @@ Un Fulladder o Sumador Completo, es un circuito encargado de realizar una suma e
 \hline
 1 & 1 & 1 & 1 & 1 \\
 \hline
-\end{array}
+\end{array2}
 
 Si se desease hacer sumas de un número de más de un bit, lo ideal es que se usen múltiples fulladders según la cantidad de bits solicitada.
