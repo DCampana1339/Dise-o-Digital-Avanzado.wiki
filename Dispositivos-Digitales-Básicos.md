@@ -341,3 +341,7 @@ Un Fulladder o Sumador Completo, es un circuito encargado de realizar una suma e
 </table>
 
 Si se desease hacer sumas de un número de más de un bit, lo ideal es que se usen múltiples fulladders según la cantidad de bits solicitada.
+
+<img width="716" height="198" alt="image" src="https://github.com/user-attachments/assets/3520603e-f4d0-4f8d-b386-112d37b1e479" />
+
+
