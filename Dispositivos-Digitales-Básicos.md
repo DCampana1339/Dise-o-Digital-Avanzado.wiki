@@ -313,30 +313,31 @@ Un Fulladder o Sumador Completo, es un circuito encargado de realizar una suma e
 
 <img width="500" height="177" alt="image" src="https://github.com/user-attachments/assets/52388c11-4d23-4646-82ea-8e1034479772" />
 
-$$
-\begin{array} {|c|c|c|c|c|}
-\hline
-\multicolumn{3}{|c|}{\textbf{entradas}} & \textbf{Acarreo} & \textbf{Suma} \\
-\hline
-\textbf{Cin} & \textbf{A} & \textbf{B} & \textbf{Cout} & \textbf{S} \\
-\hline
-0 & 0 & 0 & 0 & 0 \\
-\hline
-0 & 0 & 1 & 0 & 1 \\
-\hline
-0 & 1 & 0 & 0 & 1 \\
-\hline
-0 & 1 & 1 & 1 & 0 \\
-\hline
-1 & 0 & 0 & 0 & 1 \\
-\hline
-1 & 0 & 1 & 1 & 0 \\
-\hline
-1 & 1 & 0 & 1 & 0 \\
-\hline
-1 & 1 & 1 & 1 & 1 \\
-\hline
-\end{array}
-$$
+<table>
+  <thead>
+    <tr>
+      <th colspan="3" align="center">entradas</th>
+      <th align="center">Acarreo</th>
+      <th align="center">Suma</th>
+    </tr>
+    <tr>
+      <th align="center">Cin</th>
+      <th align="center">A</th>
+      <th align="center">B</th>
+      <th align="center">Cout</th>
+      <th align="center">S</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">0</td></tr>
+    <tr><td align="center">0</td><td align="center">0</td><td align="center">1</td><td align="center">0</td><td align="center">1</td></tr>
+    <tr><td align="center">0</td><td align="center">1</td><td align="center">0</td><td align="center">0</td><td align="center">1</td></tr>
+    <tr><td align="center">0</td><td align="center">1</td><td align="center">1</td><td align="center">1</td><td align="center">0</td></tr>
+    <tr><td align="center">1</td><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">1</td></tr>
+    <tr><td align="center">1</td><td align="center">0</td><td align="center">1</td><td align="center">1</td><td align="center">0</td></tr>
+    <tr><td align="center">1</td><td align="center">1</td><td align="center">0</td><td align="center">1</td><td align="center">0</td></tr>
+    <tr><td align="center">1</td><td align="center">1</td><td align="center">1</td><td align="center">1</td><td align="center">1</td></tr>
+  </tbody>
+</table>
 
 Si se desease hacer sumas de un número de más de un bit, lo ideal es que se usen múltiples fulladders según la cantidad de bits solicitada.
