@@ -507,4 +507,4 @@ Para este circuito se poseen las entradas:
 
 Y las siguientes salidas:
 * **Q:** Salida principal. Representa el valor que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
-* **QN:* Salida invertida. Representa el valor negado que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
+* **QN:** Salida invertida. Representa el valor negado que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
