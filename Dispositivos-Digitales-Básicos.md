@@ -408,7 +408,7 @@ Circuito el cual combina multiples fulladders para poder sumar un número de 4 b
 
 ### Diseño
 ``` verilog
-module adder (
+module adder_gen (
 	input c_in,
 	input [3:0] a,
 	input [3:0] b,
@@ -421,26 +421,16 @@ module adder (
 	assign c_int[0] = c_in;
 	assign c_out = c_int[4];
 	
-	fulladder fa0 (
-		.c_in(c_in), .a(a[0]), .b(b[0]),
-		.sum(sum[0]), .c_out(c_int[1])
-	);
-	
-	fulladder fa1 (
-		.c_in(c_int[1]), .a(a[1]), .b(b[1]),
-		.sum(sum[1]), .c_out(c_int[2])
-	);
-	
-	fulladder fa2 (
-		.c_in(c_int[2]), .a(a[2]), .b(b[2]),
-		.sum(sum[2]), .c_out(c_int[3])
-	);
-	
-	fulladder fa3 (
-		.c_in(c_int[3]), .a(a[3]), .b(b[3]),
-		.sum(sum[3]), .c_out(c_int[4])
-	);
-
+	generate
+		genvar i;
+		for (i=0; i<=3; i=i+1)
+		begin: fa
+			fulladder u0_fa(
+				.c_in(c_int[i]), .a(a[i]), .b(b[i]),
+				.sum(sum[i]), .c_out(c_int[i+1])
+			);
+		end
+	endgenerate
 endmodule
 ```
 
