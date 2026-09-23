@@ -500,11 +500,11 @@ endmodule
 Un Flip Flop es un circuito el cual es capaz de guardar un bit de memoria a partir del cambio de un ciclo de reloj. Se puede decidir si ocurre en la subida o en la bajada de este mismo. El Flip Flop guardará el bit del dato que se encuentre en la entrada. 
 
 Para este circuito se poseen las entradas:
-**reset_n:** Entrada que permite borrar la memoria, si en algún momento esta se activa, la salida pasa automáticamente a valer 0.
-**set_n:** Entrada que enciende el Flip Flop y permite que se guarde el bit que se encuentre en la entrada.
-**clk:** Reloj del Flip Flop, que permite que el Flip Flop funcione cuando detecte un flanco de subida.
-**D:** Bit que contiene el valor para que guarde el Flip Flop.
+* **reset_n:** Entrada que permite borrar la memoria, si en algún momento esta se activa, la salida pasa automáticamente a valer 0.
+* **set_n:** Entrada que enciende el Flip Flop y permite que se guarde el bit que se encuentre en la entrada.
+* **clk:** Reloj del Flip Flop, que permite que el Flip Flop funcione cuando detecte un flanco de subida.
+* **D:** Bit que contiene el valor para que guarde el Flip Flop.
 
 Y las siguientes salidas:
-**Q:** Salida principal. Representa el valor que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
-**QN:* Salida invertida. Representa el valor negado que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
+* **Q:** Salida principal. Representa el valor que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
+* **QN:* Salida invertida. Representa el valor negado que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
