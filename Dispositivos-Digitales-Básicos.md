@@ -340,7 +340,7 @@ Un Fulladder o Sumador Completo, es un circuito encargado de realizar una suma e
   </tbody>
 </table>
 
-Si se desease hacer sumas de un número de más de un bit, lo ideal es que se usen múltiples fulladders según la cantidad de bits solicitada.
+Si se desease hacer sumas de un número de más de un bit, lo ideal es que se usen múltiples fulladders según la cantidad de bits solicitada. A este nuevo circuito se le conoce como adder.
 
 <img width="716" height="198" alt="image" src="https://github.com/user-attachments/assets/3520603e-f4d0-4f8d-b386-112d37b1e479" />
 
@@ -400,3 +400,107 @@ module fulladder_tb();
 endmodule
 ```
 
+## Adder 4 bits
+
+Circuito el cual combina multiples fulladders para poder sumar un número de 4 bits.
+
+<img width="731" height="157" alt="image" src="https://github.com/user-attachments/assets/87ade31a-473a-4015-81a7-4a1b9b439ffa" />
+
+### Diseño
+``` verilog
+module adder (
+	input c_in,
+	input [3:0] a,
+	input [3:0] b,
+	output [3:0] sum,
+	output c_out
+);
+
+	wire [4:0] c_int;
+	
+	assign c_int[0] = c_in;
+	assign c_out = c_int[4];
+	
+	fulladder fa0 (
+		.c_in(c_in), .a(a[0]), .b(b[0]),
+		.sum(sum[0]), .c_out(c_int[1])
+	);
+	
+	fulladder fa1 (
+		.c_in(c_int[1]), .a(a[1]), .b(b[1]),
+		.sum(sum[1]), .c_out(c_int[2])
+	);
+	
+	fulladder fa2 (
+		.c_in(c_int[2]), .a(a[2]), .b(b[2]),
+		.sum(sum[2]), .c_out(c_int[3])
+	);
+	
+	fulladder fa3 (
+		.c_in(c_int[3]), .a(a[3]), .b(b[3]),
+		.sum(sum[3]), .c_out(c_int[4])
+	);
+
+endmodule
+```
+
+### Testbench
+``` verilog
+`timescale 1 ns/1 ns
+
+module adder_tb();
+
+	localparam PERIOD = 10;
+	
+	reg c_in_tb;
+	reg [3:0] a_tb;
+	reg [3:0] b_tb;
+	
+	wire [3:0] sum_tb;
+	wire c_out_tb;
+	
+	adder duv(
+		.c_in(c_in_tb),
+		.a(a_tb),
+		.b(b_tb),
+		.sum(sum_tb),
+		.c_out(c_out_tb)
+	);
+	
+	initial begin
+	
+		// First operation
+		// 6 + 7 + 0
+		a_tb = 4'b0110;
+		b_tb = 4'b0111;
+		c_in_tb = 1'b0;
+		
+		# (5*PERIOD);
+		
+		// Second operation
+		// 3 + 2 + 1
+		a_tb = 3;
+		b_tb = 2;
+		c_in_tb = 1;
+		
+		# (5*PERIOD);
+		
+		// Two random operations
+		a_tb = $random();
+		b_tb = $random();
+		c_in_tb = $random();
+		
+		# (5*PERIOD);
+		
+		a_tb = $random();
+		b_tb = $random();
+		c_in_tb = $random();
+		
+		# (5*PERIOD);
+		
+		$stop();
+	
+	end
+	
+endmodule
+```
