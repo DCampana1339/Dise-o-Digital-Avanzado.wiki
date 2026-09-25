@@ -609,3 +609,97 @@ endmodule
 
 # Registros Tipo D
 Un registro tipo D es un conjunto de Flip Flops capaces de almacenar entradas de n_bits.
+
+### Diseño
+``` verilog
+module reg_d 
+#(parameter WIDTH = 5)
+(
+	input reset_n,
+	input set_n,
+	input clk,
+	input [WIDTH-1:0] d,
+	output reg [WIDTH-1:0] q,
+	output reg [WIDTH-1:0] q_n
+	
+);
+
+	always @(posedge(clk), negedge(reset_n), negedge(set_n))
+	begin
+		if (!reset_n) begin
+			q <= 0;
+			q_n <= 1;
+		end else if (!set_n) begin
+			q <= 1;
+			q_n <= 0;
+		end else begin
+			q <= d;
+			q_n <= ~d;
+		end
+	end
+
+endmodule
+```
+
+### Testbench
+``` verilog
+`timescale 1 ns / 1 ns
+
+module reg_d_tb #(parameter WIDTH = 5);
+	
+	localparam integer PERIOD = 10;
+	
+	reg clk_tb;
+	reg reset_n_tb;
+	reg set_n_tb;
+	reg [WIDTH-1:0] d_tb;
+	wire [WIDTH-1:0] q_tb;
+	wire [WIDTH-1:0] q_n_tb;
+	
+	integer i;
+	
+	reg_d #(.WIDTH(WIDTH)) duv
+	(
+		.clk(clk_tb),
+		.reset_n(reset_n_tb),
+		.set_n(set_n_tb),
+		.d(d_tb),
+		.q(q_tb),
+		.q_n(q_n_tb)
+	);
+	
+	initial begin
+		clk_tb = 0;
+		forever #(PERIOD/2) clk_tb = ~clk_tb;
+	end
+	
+	initial begin
+		reset_n_tb = 0;
+		set_n_tb = 0;
+		d_tb = 0;
+		i = 0;
+		#(2*PERIOD);
+		
+		reset_n_tb = 1;
+		set_n_tb = 0;
+		#(2*PERIOD);
+		
+		reset_n_tb = 0;
+		set_n_tb = 1;
+		#(2*PERIOD);
+		
+		reset_n_tb = 1;
+		set_n_tb = 1;
+		
+		
+		for (i=0; i<=7; i=i+1)
+		begin
+			d_tb = 1+($random()%30);
+			#(PERIOD);
+		end
+		
+		$stop();
+		
+	end
+endmodule
+```
