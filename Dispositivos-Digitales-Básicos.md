@@ -508,3 +508,103 @@ Para este circuito se poseen las entradas:
 Y las siguientes salidas:
 * **Q:** Salida principal. Representa el valor que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
 * **QN:** Salida invertida. Representa el valor negado que el Flip Flop tiene guardado. Esta corresponde al valor de la señal D al momento de la subida del último ciclo de reloj.
+
+### Diseño
+``` verilog
+module ff_d (
+	input reset_n,
+	input set_n,
+	input clk,
+	input d,
+	output reg q,
+	output reg qn
+);
+
+always @(posedge(clk), negedge(reset_n), negedge(set_n))
+
+	begin
+		if (!reset_n) begin
+			q <= 0;
+			qn <= 1;
+		end else if (!set_n) begin
+			q <= 1;
+			qn <= 0;
+		end else begin
+			q <= d;
+			qn <= ~d; 
+		end
+	end
+
+endmodule
+```
+
+### Testbench
+``` verilog
+`timescale 1 ns / 1 ns
+
+module ff_d_tb ();
+
+	localparam integer PERIOD = 10;
+
+	reg reset_n_tb;
+	reg set_n_tb;
+	reg clk_tb;
+	reg d_tb;
+	wire q_tb;
+	wire qn_tb;
+	
+	ff_d duv(
+		.reset_n(reset_n_tb),
+		.set_n(set_n_tb),
+		.clk(clk_tb),
+		.d(d_tb),
+		.q(q_tb),
+		.qn(qn_tb)
+	);
+	
+	initial begin
+		clk_tb = 0;
+		forever #(PERIOD/2) clk_tb = ~clk_tb;
+	end
+	
+	initial begin
+		// Initialize inputs
+		reset_n_tb = 0;
+		set_n_tb = 0;
+		d_tb = 1;
+		
+		# (2*PERIOD);
+		
+		reset_n_tb = 1;
+		set_n_tb = 0;
+		d_tb = 0;
+		
+		# (2*PERIOD);
+		
+		reset_n_tb = 0;
+		set_n_tb = 1;
+		d_tb = 1;
+		
+		# (2*PERIOD);
+		
+		reset_n_tb = 1;
+		set_n_tb = 1;
+		d_tb = 0;
+		
+		# (2*PERIOD);
+		
+		d_tb = 1;
+		
+		# (2*PERIOD);
+		
+		d_tb = 0;
+		
+		# (2*PERIOD);
+		
+		$stop;
+	end
+	
+endmodule
+```
+
+# Registros
