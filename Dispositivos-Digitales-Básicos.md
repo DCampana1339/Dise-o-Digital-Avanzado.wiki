@@ -607,4 +607,5 @@ module ff_d_tb ();
 endmodule
 ```
 
-# Registros
+# Registros Tipo D
+Un registro tipo D es un conjunto de Flip Flops capaces de almacenar entradas de n_bits.
