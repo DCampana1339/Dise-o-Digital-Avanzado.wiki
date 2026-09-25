@@ -703,3 +703,5 @@ module reg_d_tb #(parameter WIDTH = 5);
 	end
 endmodule
 ```
+
+Es importante resaltar que tanto los Flip Flops como los registros ayudan mucho para la lógica combinacional. Estos circuitos permiten que se pueda fijar los retardos presentes entre diferentes etapas combinacionales, permitiendo que se registren salidas y se accedan de forma individual por cada etapa. En cada flanco de reloj, las salidas resultantes de un bloque combinacional se guardan (registran) físicamente en estos componentes. Al retener esta información, la siguiente etapa combinacional recibe datos estables y aislados para procesarlos durante el próximo ciclo de reloj, mientras la etapa anterior ya está recibiendo un nuevo conjunto de datos
