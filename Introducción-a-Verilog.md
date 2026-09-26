@@ -268,3 +268,31 @@ module mux4a1
 endmodule
 ```
 
+Para asignar el valor a las señales en Verilog, es importante conocer en que tipo de lógica se va a programar. Existen dos tipos, la lógica combinacional y la lógica secuencial. La diferencia en usar una u otra radica únicamente en la necesidad del circuito de requerir o no memoria. 
+
+### Lógica Combinacional
+
+No requiere memoria. Se usa cuando la salida del circuito depende únicamente de los valores actuales de la entrada. Esta se actualiza inmediatamente tras el tiempo de retardo físico de las compuertas, el cual es mínimo.
+
+Se sugiere usar para operaciones aritméticas directas, transformaciones de datos o ruteo de señales.
+
+### Lógica secuencial
+
+Usado cuando se requiere memoria. Se usa cuando la salida del circuito depende de las entradas actuales y el estado anterior. Usualmente requieren una señal de reloj para actualizarse.
+
+Se sugiere usar para almacenar variables, contar eventos, secuenciar tareas o diseñar lógicas de control.
+
+Para el desarrollo de ello, Verilog entrega dos métodos para declarar los valores de la señales:
+
+### Blocking
+
+* Es empleado para describir circuitos combinacionales
+* La asignación es representada por `=`
+* La asignación de la sentencia es efectuada inmediatamente
+
+### Nonblocking
+
+* Es empleado para describir circuitos secuenciales
+* La asignación es representada por `<=`
+* La asignación de la sentencia es efectuada sin bloquear el flujo del bloque (initial,
+* always ) pero el valor es actualizado solo al terminar el bloque
